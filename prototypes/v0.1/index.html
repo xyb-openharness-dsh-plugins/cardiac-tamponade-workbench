@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="healing-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小心包宝 TampoPal · 恶性心包积液与心包填塞工作台（交互原型 v0.1）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="page-view.css">
+  <link rel="stylesheet" href="primer.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="prototype-bar">
+    <span>交互原型 v0.1 · 全部为模拟资料 · 虚构合成示例（0 患者访谈 · 0 临床审核）</span>
+    <span>仅本页演示 · 未接入 DSH/AI</span>
+  </div>
+
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">包</span>
+        <div>
+          <div class="brand-name">小心包宝 TampoPal</div>
+          <div class="brand-sub">恶性心包积液与心包填塞工作台</div>
+        </div>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-box-head">
+          <label for="profile-select">当前患者档案</label>
+          <button type="button" class="btn-mini" id="btn-new-profile" data-action="create-subject">＋ 新建档案</button>
+        </div>
+        <select id="profile-select" aria-label="切换患者档案"></select>
+        <div class="profile-meta" id="profile-meta"></div>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="side-foot">
+        <div class="disclaimer-box">
+          <strong>急诊红旗先求助 · 严禁自行拔管</strong>
+          <p>小心包宝仅做恶性心包积液与心包填塞超声暗区、4 组 8 项血流动力学与引流指标、Beck 三联征与奇脉红旗、首次减压禁超速防 PDS 双红线及穿刺/灌注/开窗泳道整理。遇低血压、颈静脉怒张、心音遥远或突发端坐呼吸请即刻 120 急诊，本台不诊断、不自行拔管。</p>
+        </div>
+        <div class="ver-row">
+          <b id="app-version">v0.1.0</b><em id="app-build">2026-11-28</em>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace" id="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btn-menu" aria-label="打开菜单">☰</button>
+          <div>
+            <h1 class="page-title" id="page-title">看板</h1>
+            <div class="page-sub" id="page-sub">Beck 三联征急诊红旗与双红线总览</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="ver-chip" id="ver-chip">v0.1.0</span>
+          <button type="button" class="pill-btn" id="btn-primer" data-primer-open title="恶性心包积液与心包填塞科普概要">? 疾病概要</button>
+          <button type="button" class="pill-btn" id="btn-theme">切换主题</button>
+          <button type="button" class="pill-btn" id="btn-font">大字模式</button>
+          <button type="button" class="pill-btn accent" id="agent-toggle">AI 对话（演示）</button>
+        </div>
+      </header>
+
+      <div class="subtabs" id="subtabs" role="tablist"></div>
+
+      <main class="main" id="main" tabindex="-1"></main>
+
+      <footer class="footer">
+        <span>小心包宝 TampoPal · 恶性心包积液与心包填塞工作台（CX-014D · 本机数据不上传）</span>
+        <span>0 患者访谈 · 0 临床审核 · 不诊断不自行拔管 · 急诊先求助 120</span>
+      </footer>
+    </div>
+
+    <div class="splitter" id="agent-splitter" role="separator" aria-label="调整 AI 对话宽度"></div>
+    <aside class="agent-pane collapsed" id="agent-pane" aria-label="AI 对话辅助面板">
+      <div class="agent-head">
+        <div>
+          <strong>AI 辅助整理（演示坞）</strong>
+          <small>已开启私密三出口隔离（is_private=1 不进入上下文）</small>
+        </div>
+        <button type="button" class="btn-mini" id="btn-agent-close">收起</button>
+      </div>
+      <div class="agent-body" id="agent-body">
+        <div class="agent-msg bot">您好，我是小心包宝复诊整理助手。点「送到 AI 整理」会把脱敏后的心超暗区、每日引流量、Beck 体征与双红线核对摘要填入下方输入框（只填不自动发送），私密记录严格隔离。若出现低血压、颈静脉怒张、心音遥远或突发气短请立刻拨打 120 急诊。</div>
+      </div>
+      <div class="agent-foot">
+        <textarea id="agent-input" rows="3" placeholder="在这里编辑要问主诊医生或请 AI 整理的客观问题…"></textarea>
+        <div class="agent-foot-actions">
+          <button type="button" class="btn-primary" id="btn-agent-send">发送（演示）</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="dialog-form">
+      <div class="dialog-head">
+        <h3 id="dialog-title">登记</h3>
+        <button type="button" class="icon-btn" id="dialog-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="dialog-body" id="dialog-body"></div>
+      <div class="dialog-foot">
+        <button type="button" class="btn-ghost" id="dialog-cancel">取消</button>
+        <button type="submit" class="btn-primary" id="dialog-submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="demo-data.js"></script>
+  <script src="primer-data.js"></script>
+  <script src="primer.js"></script>
+  <script src="page-view.js"></script>
+  <script src="trial-match.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

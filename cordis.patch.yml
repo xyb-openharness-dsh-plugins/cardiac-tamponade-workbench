@@ -1,0 +1,5 @@
+- insert:
+    - id: cardiac-tamponade-main
+      name: "@xyb-community/cardiac-tamponade-workbench"
+      config:
+        root: !!js dshHomePath('cardiac-tamponade')

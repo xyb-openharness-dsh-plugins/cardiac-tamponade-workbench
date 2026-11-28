@@ -1,0 +1,18 @@
+{
+  "packageName": "@xyb-community/cardiac-tamponade-workbench",
+  "title": "小心包宝 TampoPal · 心包填塞与恶性心包积液工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/cardiac-tamponade-workbench",
+  "description": "面向恶性心包积液与心包填塞风险患者的心包超声、引流液管理及 Beck 三联征急诊预警工作台",
+  "slug": "cardiac-tamponade",
+  "targetUsers": "恶性心包积液或心包填塞风险肿瘤患者及照护者",
+  "scenario": "整理心包积液超声暗区深度、血压脉压差与每日引流液量，守护引流管减压防超速与 Beck 三联征急诊红旗",
+  "completion": "完成 M0-M7 全周期开发、双门禁、16/16 单测、Puppeteer 截图验收、v0.1.0 发布及 DSH Desktop 装机",
+  "coreFlow": [
+    "Beck 三联征红旗与引流限速核对",
+    "超声暗区与血流动力学指标卡",
+    "心包穿刺引流与灌注泳道",
+    "一图秀与急诊交接摘要"
+  ],
+  "layoutMode": "business-first",
+  "businessWidth": 0.65
+}
