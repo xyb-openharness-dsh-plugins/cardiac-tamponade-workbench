@@ -371,11 +371,142 @@
     }
   ]
 
+  /* v0.2.0：应急医院救治分组、四大心包填塞救治路径、演示档案的应急医院与统一评分输入 */
+  var EMERGENCY_HOSPITAL_GROUPS = [
+    { key: 'cardio_tap', label: '心内科/超声介入心包穿刺组' },
+    { key: 'thoracic_window', label: '胸外科/心外科心包开窗组' },
+    { key: 'er_ccu', label: '急诊/CCU 血流动力学抢救组' },
+    { key: 'onco_instill', label: '肿瘤科心包腔内灌注组' }
+  ]
+
+  var TAMPONADE_PATHWAYS = [
+    {
+      key: 'ECHO_PERICARDIOCENTESIS',
+      title: '超声引导经皮心包穿刺置管引流',
+      subtitle: '心包填塞或大量恶性心包积液的一线减压路径：超声引导穿刺 + 留置猪尾管延长引流',
+      badge: '一线减压 · 急诊',
+      linkedGroup: 'cardio_tap',
+      dims: {
+        indication: '心包填塞血流动力学受限（Beck 三联征/奇脉/心腔塌陷）或有症状的大量恶性心包积液；ESC 分诊积分 ≥6 提示需急诊减压评估（由心内科判断）',
+        safetyRule: '首次放液须分次限速（常用参考首次 ≤1 L，具体以医嘱为准，本档案医嘱首 24h ≤650 mL）防心包减压综合征（PDS）；穿刺前核对凝血与血小板；引流管妥善固定，严禁自行拔管或挤压冲洗',
+        labThreshold: 'SBP <90 mmHg、脉压差 <25 mmHg、奇脉 >10 mmHg 或放液后突发气促/咳粉红泡沫痰须立即呼叫医护',
+        renalRule: '凝血功能（INR）、血小板与抗凝/抗血小板药物须术前核对；引流液送细胞学与生化',
+        durationWindow: '恶性积液常延长置管引流数日，常用拔管参考为 24h 引流量 <25–30 mL 且复查心超暗区明显回落（以医嘱为准）',
+        monitoringKey: '24h 引流量与性状、SBP/脉压差/心率、SpO₂/呼吸频率、心超暗区深度、穿刺口与管路刻度'
+      },
+      reminders: [
+        '引流袋始终低于心脏平面，管路勿打折受压；任何情况下不要自行拔管或挤压冲洗',
+        '放液后出现突发胸闷气促、咳粉红泡沫痰或血压骤降，立即呼叫医护或拨打 120'
+      ],
+      doctorQuestions: [
+        '我的首次放液限速与每日引流上限是多少？什么情况需要夹闭引流？',
+        '达到怎样的 24h 引流量与心超暗区可以评估拔管？'
+      ]
+    },
+    {
+      key: 'SURGICAL_WINDOW',
+      title: '外科心包开窗术（剑突下 / 胸腔镜 VATS）',
+      subtitle: '穿刺后反复复发、包裹分隔性积液或穿刺困难时建立长期内引流窗口的外科路径',
+      badge: '防复发 · 外科',
+      linkedGroup: 'thoracic_window',
+      dims: {
+        indication: '穿刺或腔内灌注后积液反复复发、包裹分隔性积液、穿刺入路困难，或需心包活检明确病因',
+        safetyRule: '全麻插管与正压通气可在未减压的填塞状态下诱发循环崩溃，术前多需先行穿刺减压或由麻醉团队评估；术后胸管由外科按影像评估拔除，严禁自行处理',
+        labThreshold: '术前心超、凝血与血常规、体能状态评估；术后关注发热、胸痛、气促与胸管引流量',
+        renalRule: '麻醉与围术期评估由胸外科/麻醉科完成；同步核对抗肿瘤药物停药窗',
+        durationWindow: '住院数日，胸管多在数日内拔除；术后 1 个月及之后定期复查心超（以外科医嘱为准）',
+        monitoringKey: '心超暗区深度、NT-proBNP、胸管引流量、体温与伤口、SBP/心率'
+      },
+      reminders: [
+        '开窗术后突然发热胸痛、气促不能平卧或血压骤降，请携手术记录立即急诊',
+        '按外科医嘱定期复查心超，及早发现再积聚'
+      ],
+      doctorQuestions: [
+        '我是否适合剑突下或胸腔镜开窗？麻醉前是否需要先穿刺减压？',
+        '开窗术后多久复查心超与 NT-proBNP？复发时找哪个团队？'
+      ]
+    },
+    {
+      key: 'VOLUME_BRIDGE',
+      title: '血流动力学容量稳压 + 禁正压通气桥接',
+      subtitle: '等待穿刺/开窗减压前的急诊临时稳压路径：维持前负荷、避免正压通气与降前负荷药物',
+      badge: '红线 · 桥接',
+      linkedGroup: 'er_ccu',
+      dims: {
+        indication: '已出现低血压或休克前期、需转运或等待减压的心包填塞患者；仅作减压前临时桥接，不能替代心包减压',
+        safetyRule: '未减压前尽量避免气管插管正压通气与深镇静（可骤降静脉回流致循环崩溃）；慎用利尿剂、硝酸酯等血管扩张剂；补液与升压药由急诊/CCU 医生决定',
+        labThreshold: 'SBP <90 mmHg、脉压差 <25 mmHg、心率 >100 bpm、SpO₂ <95% 或意识改变提示病情危重，须尽快减压',
+        renalRule: '补液量需结合心肾功能与容量状态由医生评估；记录尿量与乳酸（如已检测）',
+        durationWindow: '分钟至小时级桥接，目标是尽快转入可行心包穿刺或开窗的团队',
+        monitoringKey: 'SBP/脉压差、心率、SpO₂/呼吸频率、意识与尿量、奇脉'
+      },
+      reminders: [
+        '向急诊医生主动说明“疑似心包填塞，正在等待心包穿刺”，提醒插管/镇静前先评估减压',
+        '在家出现低血压、颈静脉怒张、心音遥远或端坐呼吸，立即拨打 120，不要自行服用利尿药'
+      ],
+      doctorQuestions: [
+        '若在急诊等待减压，是否需要补液？哪些药物（如利尿剂）需要暂停？',
+        '本地哪家医院能 24 小时做床旁心超与急诊心包穿刺？'
+      ]
+    },
+    {
+      key: 'INTRAPERICARDIAL_SCLEROSIS',
+      title: '心包腔内硬化 / 局部灌注防复发',
+      subtitle: '充分引流后经心包导管腔内灌注抗肿瘤或硬化药物，降低恶性心包积液复发的路径',
+      badge: '防复发 · 腔内',
+      linkedGroup: 'onco_instill',
+      dims: {
+        indication: '恶性心包积液充分引流后仍有复发风险者；药物选择常结合原发肿瘤（如肺癌常用顺铂、乳腺癌可选塞替派等），由肿瘤科决定',
+        safetyRule: '灌注前须确认积液已充分引流、导管在位；灌注后按医嘱夹管与变换体位；警惕胸痛、发热、心律失常与缩窄性改变',
+        labThreshold: '灌注前后核对血常规、肝肾功能；灌注后胸痛、发热或血压下降须及时告知医护',
+        renalRule: '顺铂等药物须核对肾功能（肌酐/eGFR）与骨髓储备；与全身抗肿瘤方案协同评估',
+        durationWindow: '通常单次或数次灌注，夹管时长与复查节奏以肿瘤科医嘱为准；灌注后数周复查心超评估疗效',
+        monitoringKey: '心超暗区复发趋势、NT-proBNP、CRP、体温与胸痛、血常规与肾功能'
+      },
+      reminders: [
+        '灌注后按护士指导多体位翻身，夹管期间勿自行开放或拔除导管',
+        '灌注后出现持续胸痛、发热或气促加重，及时联系肿瘤科或急诊'
+      ],
+      doctorQuestions: [
+        '我适合哪种腔内灌注药物？灌注几次、何时复查心超判断是否复发？',
+        '如果灌注后仍复发，是否转胸外科评估心包开窗？'
+      ]
+    }
+  ]
+
+  profiles[0].emergencyHospitals = [
+    { id: 'eh-a-1', group: 'cardio_tap', rank: 1, name: '示范中心医院（心内科心包穿刺团队）', dept: '心内科 / 超声介入', doctor: '刘振华 主任（超声引导心包穿刺）', phone: '010-80001201', distanceKm: 3.2, capabilityVerified: true, note: '24h 床旁心超与急诊心包穿刺置管' },
+    { id: 'eh-a-2', group: 'cardio_tap', rank: 2, name: '区人民医院心内科', dept: '心内科', doctor: '何晨 副主任', phone: '010-80003209', distanceKm: 1.8, capabilityVerified: false, note: '距家最近，夜间心包穿刺能力待核实' },
+    { id: 'eh-a-3', group: 'thoracic_window', rank: 1, name: '示范中心医院（胸外科）', dept: '胸外科', doctor: '韩立 主任（剑突下/VATS 开窗）', phone: '010-80001233', distanceKm: 3.2, capabilityVerified: true, note: '剑突下与胸腔镜心包开窗术' },
+    { id: 'eh-a-4', group: 'er_ccu', rank: 1, name: '示范中心医院急诊科 / CCU', dept: '急诊科 / CCU', doctor: '急诊值班医生（胸痛中心）', phone: '010-80001120', distanceKm: 3.2, capabilityVerified: true, note: '胸痛中心绿色通道，可床旁心超' },
+    { id: 'eh-a-5', group: 'er_ccu', rank: 2, name: '区人民医院急诊科', dept: '急诊科', doctor: '急诊值班医生', phone: '010-80003120', distanceKm: 1.8, capabilityVerified: false, note: '仅作就近稳压转运，心包穿刺能力待核实' },
+    { id: 'eh-a-6', group: 'onco_instill', rank: 1, name: '示范中心医院肿瘤内科', dept: '肿瘤内科', doctor: '杨帆 副主任', phone: '010-80001266', distanceKm: 3.2, capabilityVerified: true, note: '心包腔内顺铂灌注评估' }
+  ]
+  profiles[0].scoreInputs = {
+    date: '2026-11-18', sbp: 88, pulsePressure: 20, hr: 122, respRate: 28, paradoxus: 16,
+    jvd: '1', muffled: '1', effusionMm: 26, raCollapse: '1', rvCollapse: '1', ivcMm: 23, ivcFixed: '1', swinging: '1', malignant: '1',
+    drainLimitMl: 650, first24hMl: 580, dailyDrainageMl: 580, lowDays: 0, pdsSigns: '0'
+  }
+
+  profiles[1].emergencyHospitals = [
+    { id: 'eh-b-1', group: 'cardio_tap', rank: 1, name: '示范肿瘤中心（心内科）', dept: '心内科 / 超声介入', doctor: '周岚 主任', phone: '010-80005201', distanceKm: 5.6, capabilityVerified: true, note: '超声引导心包穿刺与延长置管引流' },
+    { id: 'eh-b-2', group: 'thoracic_window', rank: 1, name: '示范肿瘤中心（胸外科）', dept: '胸外科', doctor: '高鹏 主任（VATS 开窗主刀）', phone: '010-80005233', distanceKm: 5.6, capabilityVerified: true, note: '既往 VATS 心包开窗手术团队' },
+    { id: 'eh-b-3', group: 'er_ccu', rank: 1, name: '市第一人民医院急诊科', dept: '急诊科 / CCU', doctor: '急诊值班医生', phone: '010-80006120', distanceKm: 2.4, capabilityVerified: false, note: '距家最近，床旁心超与心包穿刺能力待核实' },
+    { id: 'eh-b-4', group: 'onco_instill', rank: 1, name: '示范肿瘤中心乳腺肿瘤科', dept: '乳腺肿瘤科', doctor: '林静 主任', phone: '010-80005266', distanceKm: 5.6, capabilityVerified: true, note: '既往腔内顺铂+贝伐珠单抗灌注' }
+  ]
+  profiles[1].scoreInputs = {
+    date: '2026-11-20', sbp: 118, pulsePressure: 42, hr: 74, respRate: 16, paradoxus: 4,
+    jvd: '0', muffled: '0', effusionMm: 4, raCollapse: '0', rvCollapse: '0', ivcMm: 13.5, ivcFixed: '0', swinging: '0', malignant: '1',
+    drainLimitMl: '', first24hMl: '', dailyDrainageMl: 0, lowDays: '', pdsSigns: '0'
+  }
+
   global.DEMO_DATA = {
     TODAY: TODAY,
     METRIC_GROUPS: METRIC_GROUPS,
     METRIC_DEFS: METRIC_DEFS,
     TRIAL_SAMPLES: [],
+    EMERGENCY_HOSPITAL_GROUPS: EMERGENCY_HOSPITAL_GROUPS,
+    TAMPONADE_PATHWAYS: TAMPONADE_PATHWAYS,
     profiles: profiles
   }
 })(typeof window !== 'undefined' ? window : globalThis)

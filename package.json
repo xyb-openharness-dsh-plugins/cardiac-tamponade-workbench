@@ -1,6 +1,6 @@
 {
   "name": "@xyb-community/cardiac-tamponade-workbench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向恶性心包积液与心包填塞风险患者的心包超声、引流液管理及 Beck 三联征急诊预警工作台",
   "private": true,
   "type": "module",
